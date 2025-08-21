@@ -1,0 +1,76 @@
+{
+  "Servers": {
+    "1": {
+      "Name": "scs_template@localhost - owner",
+      "Group": "SCS Template",
+      "Host": "host.docker.internal",
+      "Port": 5432,
+      "MaintenanceDB": "scs_template",
+      "Username": "owner",
+      "SSLMode": "prefer"
+    },
+    "2": {
+      "Name": "scs_template@localhost - readonly",
+      "Group": "SCS Template",
+      "Host": "host.docker.internal",
+      "Port": 5432,
+      "MaintenanceDB": "scs_template",
+      "Username": "readonly",
+      "SSLMode": "prefer"
+    },
+    "3": {
+      "Name": "scs_template@localhost - pipeline",
+      "Group": "SCS Template",
+      "Host": "host.docker.internal",
+      "Port": 5432,
+      "MaintenanceDB": "scs_template",
+      "Username": "pipeline",
+      "SSLMode": "prefer"
+    },
+    "4": {
+      "Name": "module_1@localhost - module1appl",
+      "Group": "Module 1",
+      "Host": "host.docker.internal",
+      "Port": 5432,
+      "MaintenanceDB": "scs_template",
+      "Username": "module1appl",
+      "SSLMode": "prefer"
+    },
+    "5": {
+      "Name": "module_1@localhost - module1pipeline",
+      "Group": "Module 1",
+      "Host": "host.docker.internal",
+      "Port": 5432,
+      "MaintenanceDB": "scs_template",
+      "Username": "module1pipeline",
+      "SSLMode": "prefer"
+    },
+    "6": {
+      "Name": "module_2@localhost - module2appl",
+      "Group": "Module 2",
+      "Host": "host.docker.internal",
+      "Port": 5432,
+      "MaintenanceDB": "scs_template",
+      "Username": "module2appl",
+      "SSLMode": "prefer"
+    },
+    "7": {
+      "Name": "module_2@localhost - module2pipeline",
+      "Group": "Module 2",
+      "Host": "host.docker.internal",
+      "Port": 5432,
+      "MaintenanceDB": "scs_template",
+      "Username": "module2pipeline",
+      "SSLMode": "prefer"
+    },
+    "8": {
+      "Name": "scs_shared@localhost - auditor",
+      "Group": "SCS Shared",
+      "Host": "host.docker.internal",
+      "Port": 5432,
+      "MaintenanceDB": "scs_template",
+      "Username": "auditor",
+      "SSLMode": "prefer"
+    }
+  }
+}

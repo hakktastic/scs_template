@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<configuration scan="true">
+  <!-- Logging of our code -->
+  <appender class="ch.qos.logback.core.ConsoleAppender" name="CONSOLE">
+    <encoder>
+      <pattern>${CONSOLE_LOG_PATTERN}</pattern>
+    </encoder>
+  </appender>
+
+  <conversionRule class="org.springframework.boot.logging.logback.ColorConverter"
+    conversionWord="clr"/>
+  <conversionRule class="org.springframework.boot.logging.logback.WhitespaceThrowableProxyConverter"
+    conversionWord="wex"/>
+  <conversionRule
+    class="org.springframework.boot.logging.logback.ExtendedWhitespaceThrowableProxyConverter"
+    conversionWord="wEx"/>
+
+  <logger level="DEBUG" name="nl.hakktastic"/>
+  <logger level="INFO" name="org.apache.coyote"/>
+  <logger level="DEBUG" name="org.apache.coyote.http2.HpackEncoder"/>
+
+  <logger level="DEBUG" name="org.apache.coyote.http2.Http2UpgradeHandler"/>
+  <logger level="DEBUG" name="org.springframework.boot.SpringApplication"/>
+  <logger level="DEBUG" name="org.springframework.web"/>
+  <logger level="DEBUG" name="org.springframework.modulith"/>
+  <logger level="DEBUG" name="com.zaxxer.hikari.HikariConfig"/>
+  <logger level="DEBUG" name="com.zaxxer.hikari"/>
+  <logger level="DEBUG" name="org.hibernate.SQL"/>
+  <logger level="DEBUG" name="org.hibernate.cache"/>
+  <logger level="DEBUG" name="org.hibernate.id.factory.internal.DefaultIdentifierGeneratorFactory"/>
+
+  <logger level="DEBUG" name="org.hibernate.jpa.internal.util.LogHelper"/>
+  <logger level="DEBUG" name="org.hibernate.engine.jdbc.env.internal.JdbcEnvironmentInitiator"/>
+  <logger level="DEBUG" name="org.hibernate.cfg.Settings"/>
+  <logger level="INFO" name="org.springframework.orm.jpa"/>
+  <property name="FILE_LOG_PATTERN"
+    value="${FILE_LOG_PATTERN:-%d{${LOG_DATEFORMAT_PATTERN:-yyyy-MM-dd HH:mm:ss.SSS}} ${LOG_LEVEL_PATTERN:-%5p} ${PID:- } - [%t] %-40.40logger{39} : %m%n${LOG_EXCEPTION_CONVERSION_WORD:-%wEx}}"/>
+
+  <property name="CONSOLE_LOG_PATTERN"
+    value="${CONSOLE_LOG_PATTERN:-%clr(%d{${LOG_DATEFORMAT_PATTERN:-yyyy-MM-dd HH:mm:ss.SSS}}){faint} %clr(${LOG_LEVEL_PATTERN:-%5p}) %clr(${PID:- }){magenta} %clr(---){faint} %clr([%t]){faint} %clr(%-60.60logger{39}){cyan} %clr(:){faint} %m%n${LOG_EXCEPTION_CONVERSION_WORD:-%wEx}}"/>
+
+  <root level="INFO">
+    <appender-ref ref="CONSOLE"/>
+  </root>
+</configuration>

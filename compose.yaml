@@ -1,0 +1,39 @@
+name: scs-template
+services:
+
+  postgres-service:
+    image: postgres:13-alpine3.22
+    restart: always
+    ports:
+      - "5432:5432"
+    environment:
+      - POSTGRES_USER=owner
+      - POSTGRES_PASSWORD=password
+      - POSTGRES_DB=scs_template
+    volumes:
+      - ./compose/postgres:/docker-entrypoint-initdb.d
+    command: [ "postgres", "-c", "log_statement=all" ]
+    networks:
+      - scs-template
+
+#  pgadmin-service:
+#    image: dpage/pgadmin4:9.7.0
+#    restart: always
+#    ports:
+#      - "8080:80"
+#    environment:
+#      - PGADMIN_DEFAULT_EMAIL=info@hakktastic.nl
+#      - PGADMIN_DEFAULT_PASSWORD=password
+#    volumes:
+#      - ./compose/pgadmin4/servers.json:/pgadmin4/servers.json
+#    networks:
+#      - scs-template
+
+volumes:
+  scs-template-data:
+    driver: local
+
+networks:
+  scs-template:
+    labels:
+      - scs-template

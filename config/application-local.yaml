@@ -1,0 +1,96 @@
+server:
+  port: 9090
+  ssl:
+    enabled: false
+
+logging:
+  config: ./config/logback-spring.xml
+
+spring:
+  #LOCAL
+  docker:
+    compose:
+      enabled: true
+      file: ./compose.yaml
+  # LOCAL
+  devtools:
+    restart:
+      enabled: true
+    livereload:
+      enabled: true
+
+  liquibase:
+    #MODULE 1
+    module1:
+      contexts: local
+      drop-first: true
+    #MODULE 1
+    module2:
+      contexts: local
+      drop-first: true
+  datasource:
+    # SHARED
+    shared:
+      auditor:
+        url: jdbc:postgresql://localhost:5432/scs_template
+        username: auditor
+        password: password
+        hikari:
+          data-source-properties:
+            sslmode: disable
+    # MODULE 1
+    module1:
+      module1appl:
+        url: jdbc:postgresql://localhost:5432/scs_template
+        username: module1appl
+        password: password
+        hikari:
+          data-source-properties:
+            sslmode: disable
+      module1pipeline:
+        url: jdbc:postgresql://localhost:5432/scs_template
+        username: module1pipeline
+        password: password
+        hikari:
+          data-source-properties:
+            sslmode: disable
+    # MODULE 2
+    module2:
+      module2appl:
+        url: jdbc:postgresql://localhost:5432/scs_template
+        username: module2appl
+        password: password
+        hikari:
+          data-source-properties:
+            sslmode: disable
+      module2pipeline:
+        url: jdbc:postgresql://localhost:5432/scs_template
+        username: module2pipeline
+        password: password
+        hikari:
+          data-source-properties:
+            sslmode: disable
+
+jpa:
+  hibernate:
+    # SHARED
+    shared:
+      ddl-auto: create-drop
+      show-sql: true
+      properties:
+        hibernate:
+          format_sql: true
+    # MODULE 1
+    module1:
+      ddl-auto: create-drop
+      show-sql: true
+      properties:
+        hibernate:
+          format_sql: true
+    #MODULE 2
+    module2:
+      ddl-auto: create-drop
+      show-sql: true
+      properties:
+        hibernate:
+          format_sql: true

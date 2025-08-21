@@ -1,0 +1,13 @@
+databaseChangeLog:
+  # ----------------------------------------
+  # Module 2 changelog
+  # ----------------------------------------
+  - changeSet:
+      id: module2-0.0.1
+      author: haktastic
+      sqlFile:
+        path: 0.0.1-changelog.sql
+        relativeToChangelogFile: true
+        endDelimiter: ";"
+        splitStatements: true
+        stripComments: true

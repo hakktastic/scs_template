@@ -1,0 +1,71 @@
+spring:
+
+  liquibase:
+    #MODULE 2
+    module2:
+      change-log: config/liquibase/module2/master.yaml
+      default-schema: module_2
+      contexts: ${LIQUIBASE_CONTEXTS}
+      drop-first: false
+
+  datasource:
+    # MODULE 2
+    module2:
+      module2appl:
+        driver-class-name: org.postgresql.Driver
+        url: ${JDBC_URL}
+        username: ${MODULE2_MODULE2APPL_USERNAME}
+        password: ${MODULE2_MODULE2APPL_PASSWORD}
+        hikari:
+          schema: module_2
+          poolName: HikariPool-module2appl
+          auto-commit: false
+          data-source-properties:
+            reWriteBatchedInserts: true # https://vladmihalcea.com/hypersistence-optimizer/docs/user-guide/#JdbcBatchToBulkInsertEvent
+            ssl: true
+            sslmode: verify-full
+            sslfactory: org.postgresql.ssl.DefaultJavaSSLFactory
+          maximum-pool-size: 10
+          minimum-idle: 1
+          connection-timeout: 5000
+      module2pipeline:
+        driver-class-name: org.postgresql.Driver
+        url: ${JDBC_URL}
+        username: ${MODULE2_MODULE2PIPELINE_USERNAME}
+        password: ${MODULE2_MODULE2PIPELINE_PASSWORD}
+        hikari:
+          schema: module_2
+          poolName: HikariPool-module1pipeline
+          auto-commit: false
+          data-source-properties:
+            reWriteBatchedInserts: true # https://vladmihalcea.com/hypersistence-optimizer/docs/user-guide/#JdbcBatchToBulkInsertEvent
+            ssl: true
+            sslmode: verify-full
+            sslfactory: org.postgresql.ssl.DefaultJavaSSLFactory
+          maximum-pool-size: 10
+          minimum-idle: 1
+          connection-timeout: 5000
+
+  jpa:
+    hibernate:
+      #MODULE 2
+      module2:
+        ddl-auto: validate
+        show-sql: false
+        open-in-view: false
+        properties:
+          hibernate:
+            default_schema: module_2
+            connection:
+              provider_disables_autocommit: true
+            format_sql: false
+            dialect: org.hibernate.dialect.PostgreSQLDialect
+            flushMode: ALWAYS # https://vladmihalcea.com/hypersistence-optimizer/docs/user-guide/#FlushModeAutoEvent
+            jdbc:
+              batch_size: 5 # https://vladmihalcea.com/hypersistence-optimizer/docs/user-guide/#JdbcBatchSizeEvent
+            order_inserts: true # https://vladmihalcea.com/hypersistence-optimizer/docs/user-guide/#JdbcBatchOrderInsertsEvent
+            order_updates: true # https://vladmihalcea.com/hypersistence-optimizer/docs/user-guide/#JdbcBatchOrderUpdatesEvent
+            query:
+              fail_on_pagination_over_collection_fetch: true # https://vladmihalcea.com/hypersistence-optimizer/docs/user-guide/#QueryPaginationCollectionFetchingEvent
+              in_clause_parameter_padding: true # https://vladmihalcea.com/hypersistence-optimizer/docs/user-guide/#QueryInClauseParameterPaddingEvent
+              plan_cache_max_size: 2048 # https://vladmihalcea.com/hypersistence-optimizer/docs/user-guide/#DefaultQueryPlanCacheMaxSizeEvent

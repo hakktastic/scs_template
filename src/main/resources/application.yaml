@@ -1,0 +1,64 @@
+server:
+  compression:
+    enabled: true
+  port: 9443
+  ssl:
+    enabled: true
+    protocol: TLS
+    enabled-protocols: TLSv1.3
+    certificate: ../etc/pki/ca-trust/extracted/java/tls.crt
+    certificate-private-key: ../etc/pki/ca-trust/extracted/java/tls.key
+
+logging:
+  config: /deployments/config/logback-spring.xml
+
+spring:
+  application:
+    name: scs-template
+  liquibase:
+    enabled: false
+
+  datasource:
+    # SHARED
+    shared:
+      auditor:
+        driver-class-name: org.postgresql.Driver
+        url: ${JDBC_URL}
+        username: ${MODULE_1_MODULE1APPL_USERNAME}
+        password: ${MODULE_1_MODULE1APPL_PASSWORD}
+        hikari:
+          schema: scs_shared
+          poolName: HikariPool-auditor
+          auto-commit: false
+          data-source-properties:
+            reWriteBatchedInserts: true # https://vladmihalcea.com/hypersistence-optimizer/docs/user-guide/#JdbcBatchToBulkInsertEvent
+            ssl: true
+            sslmode: verify-full
+            sslfactory: org.postgresql.ssl.DefaultJavaSSLFactory
+          maximum-pool-size: 10
+          minimum-idle: 1
+          connection-timeout: 5000
+
+  jpa:
+    hibernate:
+      # SHARED
+      shared:
+        ddl-auto: validate
+        show-sql: false
+        open-in-view: false
+        properties:
+          hibernate:
+            default_schema: scs_shared
+            connection:
+              provider_disables_autocommit: true
+            format_sql: false
+            dialect: org.hibernate.dialect.PostgreSQLDialect
+            flushMode: ALWAYS # https://vladmihalcea.com/hypersistence-optimizer/docs/user-guide/#FlushModeAutoEvent
+            jdbc:
+              batch_size: 5 # https://vladmihalcea.com/hypersistence-optimizer/docs/user-guide/#JdbcBatchSizeEvent
+            order_inserts: true # https://vladmihalcea.com/hypersistence-optimizer/docs/user-guide/#JdbcBatchOrderInsertsEvent
+            order_updates: true # https://vladmihalcea.com/hypersistence-optimizer/docs/user-guide/#JdbcBatchOrderUpdatesEvent
+            query:
+              fail_on_pagination_over_collection_fetch: true # https://vladmihalcea.com/hypersistence-optimizer/docs/user-guide/#QueryPaginationCollectionFetchingEvent
+              in_clause_parameter_padding: true # https://vladmihalcea.com/hypersistence-optimizer/docs/user-guide/#QueryInClauseParameterPaddingEvent
+              plan_cache_max_size: 2048 # https://vladmihalcea.com/hypersistence-optimizer/docs/user-guide/#DefaultQueryPlanCacheMaxSizeEvent
